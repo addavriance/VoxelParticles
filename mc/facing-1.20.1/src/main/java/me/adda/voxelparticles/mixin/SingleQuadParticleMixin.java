@@ -36,19 +36,19 @@ public abstract class SingleQuadParticleMixin extends Particle {
 		super(level, x, y, z);
 	}
 
-	@Shadow
+	@Shadow(aliases = "m_5902_")
 	public abstract float getQuadSize(float partialTick);
 
-	@Shadow
+	@Shadow(aliases = "m_5970_")
 	protected abstract float getU0();
 
-	@Shadow
+	@Shadow(aliases = "m_5952_")
 	protected abstract float getU1();
 
-	@Shadow
+	@Shadow(aliases = "m_5951_")
 	protected abstract float getV0();
 
-	@Shadow
+	@Shadow(aliases = "m_5950_")
 	protected abstract float getV1();
 
 	@Unique
