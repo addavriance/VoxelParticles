@@ -7,8 +7,15 @@ ext.repoRoot = file('..')
 // The shared properties (mod id, version, ...) live in the main build's gradle.properties
 def shared = new Properties()
 new File(repoRoot, 'gradle.properties').withInputStream { shared.load(it) }
+
 allprojects {
-	shared.each { key, value -> ext.set(key as String, value) }
+	shared.each { key, value ->
+		String name = key as String
+		ext.set(
+			name,
+			gradle.startParameter.projectProperties.getOrDefault(name, value as String)
+		)
+	}
 }
 
 // Collects every target's release jar into dist/.

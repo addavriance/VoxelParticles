@@ -2,6 +2,7 @@
 // Forge against official mappings and reobfuscates the jar to SRG itself.
 // Layers and the shared config come from gradle/common.gradle; this file only adds the Forge toolchain.
 
+ext.releaseJarTask = 'reobfJar'
 apply from: rootProject.file('gradle/common.gradle')
 
 legacyForge {
