@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0
+
+### Added
+- In-game Excluded Sprites List with search and texture previews for loaded vanilla and modded particle sprites
+- Add or remove individual sprite IDs and wildcard rules without editing the config file
+
+### Fixed
+- Exclusion changes apply immediately and persist across restarts, including an empty list
+- Barrier, Light, and Structure Void marker icons stay flat instead of becoming 3D meshes
+- The Minecraft 1.20.1 Forge release JAR now uses the correct runtime mappings
+
 ## 0.2.0
 
 ### Added
