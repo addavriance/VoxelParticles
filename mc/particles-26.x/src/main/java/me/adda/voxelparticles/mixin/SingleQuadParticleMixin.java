@@ -8,6 +8,7 @@ import me.adda.voxelparticles.motion.MotionBridge;
 import me.adda.voxelparticles.render.ParticleVoxelizer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.BlockMarker;
 import net.minecraft.client.particle.BreakingItemParticle;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.SingleQuadParticle;
@@ -45,6 +46,12 @@ public abstract class SingleQuadParticleMixin extends Particle {
 			SingleQuadParticle self, QuadParticleRenderState state, Camera camera,
 			Quaternionf rotation, float partialTick, Operation<Void> original
 	) {
+		// Keep the vanilla facing for block markers; the staged renderer also skips their icon meshes.
+		if (self instanceof BlockMarker) {
+			original.call(self, state, camera, rotation, partialTick);
+			return;
+		}
+
 		Object particle = this;
 		VoxelConfig.Category category =
 			particle instanceof TerrainParticle ? VoxelConfig.Category.BLOCK :

@@ -84,6 +84,9 @@ public final class VoxelConfig {
 	private transient List<Pattern> compiled;
 
 	public boolean isExcluded(String spriteId) {
+		String id = spriteId.toLowerCase(Locale.ROOT);
+		if (isTechnicalMarkerSprite(id)) return true;
+
 		if (compiled == null) {
 			List<Pattern> list = new ArrayList<>();
 
@@ -95,8 +98,6 @@ public final class VoxelConfig {
 			compiled = list;
 		}
 
-		String id = spriteId.toLowerCase(Locale.ROOT);
-
 		for (Pattern p : compiled) {
 			if (p.matcher(id).matches()) {
 				return true;
@@ -104,6 +105,19 @@ public final class VoxelConfig {
 		}
 
 		return false;
+	}
+
+	private static boolean isTechnicalMarkerSprite(String id) {
+		if (id.equals("minecraft:item/barrier") || id.equals("minecraft:item/structure_void")) return true;
+
+		String light = "minecraft:item/light_";
+		if (!id.startsWith(light) || id.length() != light.length() + 2) return false;
+
+		char tens = id.charAt(light.length()),
+			ones = id.charAt(light.length() + 1);
+
+		return (tens == '0' && ones >= '0' && ones <= '9')
+			|| (tens == '1' && ones >= '0' && ones <= '5');
 	}
 
 	public Settings settings(Category category) {

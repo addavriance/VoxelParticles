@@ -7,6 +7,7 @@ import me.adda.voxelparticles.motion.MotionBridge;
 import me.adda.voxelparticles.render.ParticleVoxelizer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.BlockMarker;
 import net.minecraft.client.particle.BreakingItemParticle;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.SingleQuadParticle;
@@ -54,7 +55,11 @@ public abstract class SingleQuadParticleMixin extends Particle {
 	@Unique
 	private @Nullable TextureAtlasSprite voxelparticles$sprite() {
 		Object self = this;
-		return self instanceof TextureSheetParticle sheet ? ((TextureSheetParticleAccessor) sheet).voxelparticles$getSprite() : null;
+
+		// Let Minecraft render block_marker as-is, even if a resource pack changes its texture.
+		return !(self instanceof BlockMarker) && self instanceof TextureSheetParticle sheet
+			? ((TextureSheetParticleAccessor) sheet).voxelparticles$getSprite()
+			: null;
 	}
 
 	// Sodium cancels render() and the camera overload of renderRotatedQuad before they write the quad, so voxels are emitted from here
