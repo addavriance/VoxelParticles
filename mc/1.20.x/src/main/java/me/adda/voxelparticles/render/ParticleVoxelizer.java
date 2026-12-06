@@ -57,7 +57,8 @@ public final class ParticleVoxelizer {
 			float u0, float u1, float v0, float v1, int color, int light
 	) {
 		VoxelConfig cfg = VoxelParticles.config();
-		if (!cfg.enabled || sprite == null || RenderGuard.tripped()) {
+		if (!cfg.enabled || sprite == null || RenderGuard.tripped()
+				|| !allowsMotion(sprite)) {
 			return false;
 		}
 

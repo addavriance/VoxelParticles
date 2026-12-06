@@ -11,7 +11,10 @@ import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
@@ -81,6 +84,18 @@ public final class VoxelConfig {
 		"minecraft:missingno"
 	));
 
+	private static final Pattern SPRITE_RULE = Pattern.compile("[a-z0-9_.*-]+:[a-z0-9_./*-]+");
+
+	public static String normalizeRule(String rule) {
+		if (rule == null) return "";
+
+		String id = rule.trim().toLowerCase(Locale.ROOT);
+		if (id.isEmpty() || id.equals("*")) return id;
+		if (!id.contains(":")) id = "minecraft:" + id;
+
+		return SPRITE_RULE.matcher(id).matches() ? id : "";
+	}
+
 	private transient List<Pattern> compiled;
 
 	public boolean isExcluded(String spriteId) {
@@ -142,9 +157,17 @@ public final class VoxelConfig {
 		particles.sanitize();
 
 		maxResolution = Math.max(4, Math.min(64, maxResolution));
-		lodDistance = Math.max(0F, lodDistance);
+		lodDistance = Float.isFinite(lodDistance) ? Math.max(0F, lodDistance) : 64F;
 
-		if (excludedSprites == null) excludedSprites = new ArrayList<>();
+		LinkedHashSet<String> rules = new LinkedHashSet<>();
+		if (excludedSprites != null) {
+			for (String rule : excludedSprites) {
+				String normalized = normalizeRule(rule);
+				if (!normalized.isEmpty()) rules.add(normalized);
+			}
+		}
+
+		excludedSprites = new ArrayList<>(rules);
 		compiled = null;
 	}
 
@@ -168,19 +191,41 @@ public final class VoxelConfig {
 		}
 
 		config.sanitize();
-		config.save(file);
+		if (Files.notExists(file)) config.save(file);
 
 		return config;
 	}
 
-	public void save(Path file) {
+	public boolean save(Path file) {
+		Path tmp = null;
+
 		try {
-			Files.createDirectories(file.getParent());
-			try (Writer writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
+			Path directory = file.toAbsolutePath().getParent();
+			Files.createDirectories(directory);
+			tmp = Files.createTempFile(directory, "voxelparticles-", ".json.tmp");
+
+			try (Writer writer = Files.newBufferedWriter(tmp, StandardCharsets.UTF_8)) {
 				GSON.toJson(this, writer);
 			}
-		} catch (IOException e) {
+
+			try {
+				Files.move(tmp, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+			} catch (AtomicMoveNotSupportedException e) {
+				Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING);
+			}
+
+			return true;
+		} catch (IOException | JsonParseException e) {
 			VoxelParticles.LOG.warn("Failed to save {}", file, e);
+			return false;
+		} finally {
+			if (tmp != null) {
+				try {
+					Files.deleteIfExists(tmp);
+				} catch (IOException e) {
+					VoxelParticles.LOG.warn("Failed to clean up {}", tmp, e);
+				}
+			}
 		}
 	}
 }

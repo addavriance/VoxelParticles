@@ -26,7 +26,7 @@ public final class VoxelConfigScreen extends OptionsSubScreen {
 
 	private static final int TAB_WIDTH = 80;
 	private static final int TAB_SPACING = 4;
-	private static final int HEADER_HEIGHT = 56;
+	private static final int HEADER_HEIGHT = 80;
 
 	private static @Nullable VoxelConfig.Category selected;
 
@@ -54,6 +54,13 @@ public final class VoxelConfigScreen extends OptionsSubScreen {
 		for (VoxelConfig.Category category : VoxelConfig.Category.values()) {
 			tabs.addChild(tab(category));
 		}
+
+		header.addChild(
+			Button.builder(Component.translatable(KEY + "excluded.title"),
+				b -> ScreenNav.open(new ExcludedSpritesScreen(this)))
+				.width(200)
+				.build()
+		);
 	}
 
 	@Override

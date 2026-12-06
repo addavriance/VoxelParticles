@@ -4,15 +4,34 @@ import com.mojang.blaze3d.platform.NativeImage;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import me.adda.voxelparticles.mixin.SpriteContentsAccessor;
 import me.adda.voxelparticles.mixin.TextureAtlasAccessor;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 public final class McAtlasView implements AtlasView {
 	private static final int CELL = 32;
+
+	// Use the stitched atlas so previews follow resource packs and include modded sprites.
+	public static Collection<TextureAtlasSprite> particleSprites() {
+		var texture = Minecraft.getInstance().getTextureManager().getTexture(TextureAtlas.LOCATION_PARTICLES);
+
+		if (texture instanceof TextureAtlas && texture instanceof TextureAtlasAccessor accessor) {
+			return accessor.voxelparticles$getTexturesByName().values();
+		}
+
+		return List.of();
+	}
+
+	public static int previewPixel(TextureAtlasSprite sprite, int x, int y) {
+		NativeImage image = ((SpriteContentsAccessor) sprite.contents()).voxelparticles$getOriginalImage();
+
+		return x < image.getWidth() && y < image.getHeight() ? Pixels.argb(image, x, y) : 0;
+	}
 
 	private final int width;
 	private final int height;

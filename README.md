@@ -69,7 +69,9 @@ Every sprite particle, vanilla or modded, is picked up automatically (even resou
 
 <details>
 <summary><b>Configuration</b></summary>
-Change settings in game through Mod Menu, or edit `config/voxelparticles.json`.
+
+Open **Voxel Particles** through **Mod Menu** on Fabric or the loader’s **Mods** screen on Forge/NeoForge.
+You can also edit `config/voxelparticles.json` while the game is closed.
 
 | Option | Default | What it does |
 |---|---|---|
@@ -117,7 +119,14 @@ Big effects like sweeps and explosions look better flat, so a few sprites are ex
 ]
 ```
 
-Add the id of any other particle sprite you want to keep flat, for example `"somemod:glow"`.
+Open **Voxel Particles → Excluded Sprites List** to browse the loaded particle sprites with
+texture previews. Search by sprite ID, use **Exclude** or **Remove**, then click **Done**
+to save and apply. You can also add an ID or a wildcard such as `somemod:glow_*`.
+
+Rules match sprite IDs, not particle command names; wildcard rules are listed separately.
+
+Vanilla technical marker icons (Barrier, Light and Structure Void) stay flat independently
+of this list. The sprite browser lists the particle atlas, not these item textures.
 
 </details>
 

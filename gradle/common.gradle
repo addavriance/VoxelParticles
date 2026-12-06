@@ -36,6 +36,36 @@ sourceSets {
 	}
 }
 
+sourceSets {
+	exclusionCheck {
+		java.srcDir new File(repoRoot, 'core/src/test/java')
+		compileClasspath += main.output
+		runtimeClasspath += main.output
+	}
+}
+
+// Keep the pure core regression check isolated from loader-specific logging bindings.
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	exclusionCheckImplementation 'com.google.code.gson:gson:2.10.1'
+	exclusionCheckImplementation 'it.unimi.dsi:fastutil:8.5.12'
+	exclusionCheckImplementation 'org.slf4j:slf4j-api:2.0.17'
+}
+
+def checkExcludedSprites = tasks.register('checkExcludedSprites', JavaExec) {
+	group = 'verification'
+	dependsOn tasks.named('exclusionCheckClasses')
+	classpath = sourceSets.exclusionCheck.runtimeClasspath
+	mainClass = 'me.adda.voxelparticles.config.ExcludedSpritesCheck'
+}
+
+tasks.named('check') {
+	dependsOn checkExcludedSprites
+}
+
 int javaVersion = (props.java_version ?: '21') as int
 java {
 	sourceCompatibility = JavaVersion.toVersion(javaVersion)

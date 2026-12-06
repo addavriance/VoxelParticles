@@ -108,6 +108,13 @@ public final class VoxelConfigScreen extends OptionsSubScreen {
 			slider("max_resolution", 4, 32, cfg.maxResolution,
 				v -> Component.translatable(KEY + "pixels", v), v -> cfg.maxResolution = v)
 		);
+
+		addRenderableWidget(
+			Button.builder(Component.translatable(KEY + "excluded.title"),
+				b -> ScreenNav.open(new ExcludedSpritesScreen(this)))
+				.bounds(width / 2 - 100, rowY, 200, 20)
+				.build()
+		);
 	}
 
 	private void addCategory(VoxelConfig.Settings settings) {
