@@ -8,6 +8,7 @@ final class ScreenNav {
 	}
 
 	static void open(Screen screen) {
-		Minecraft.getInstance().setScreenAndShow(screen);
+		// Let the normal render loop draw the next screen instead of forcing a frame mid-transition.
+		Minecraft.getInstance().gui.setScreen(screen);
 	}
 }
