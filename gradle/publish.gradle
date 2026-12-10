@@ -17,6 +17,7 @@ def gameVersions = [
 	'1.21.11': ['1.21.11'],
 	'26.1.2' : ['26.1', '26.1.1', '26.1.2'],
 	'26.2'   : ['26.2'],
+	'26.3'   : ['26.3'],
 ]
 
 // Loaders a jar also runs on, besides its own: the 1.20.1 Forge build loads on NeoForge 1.20.1 too

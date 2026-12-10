@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1
+
+### Added
+- Minecraft 26.3 support on Fabric and NeoForge
+
+### Fixed
+- In-world config screens no longer flash when switching tabs or opening and closing the Excluded Sprites List on Minecraft 26.2 and 26.3
+
 ## 0.3.0
 
 ### Added
