@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Voxel Particles – 3D Block-Breaking Particles for Minecraft</title>
+	<meta name="description" content="A client-side Minecraft mod for 3D block-breaking particles, smoke, and more. Watch gameplay and find builds for Fabric, Forge, and NeoForge.">
+	<link rel="canonical" href="https://addavriance.github.io/VoxelParticles/">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Voxel Particles – 3D Block-Breaking Particles for Minecraft">
+	<meta property="og:description" content="See what changes when Minecraft's flat particle sprites get real depth.">
+	<meta property="og:url" content="https://addavriance.github.io/VoxelParticles/">
+	<meta property="og:image" content="https://addavriance.github.io/VoxelParticles/media/pages/break_block.webp">
+	<link rel="icon" type="image/png" href="media/pages/icon.png">
+	<link rel="stylesheet" href="voxel.css">
+	<script src="showcase.js" defer></script>
+</head>
+<body>
+	<div class="page">
+		<header class="masthead">
+			<a class="brand" href="./">
+				<img src="media/pages/icon.png" width="36" height="36" alt="">
+				Voxel Particles
+			</a>
+			<nav aria-label="Page links">
+				<a href="#showcase">Showcase</a>
+				<a href="#faq">FAQ</a>
+			</nav>
+		</header>
+		<main>
+			<section class="intro" aria-labelledby="headline">
+				<div>
+					<h1 id="headline">3D block-breaking<br> particles for Minecraft</h1>
+					<p>Voxel Particles turns flat block debris, campfire smoke, and other Minecraft particles into 3D shapes using their original textures.</p>
+				</div>
+				<div class="download-area">
+					<div class="downloads">
+						<a class="download-badge" href="https://www.curseforge.com/minecraft/mc-mods/voxelparticles/files/all">
+							<img src="media/badges/curseforge.svg" width="178" height="40" alt="CurseForge">
+						</a>
+						<a class="download-badge" href="https://modrinth.com/mod/voxelparticles/versions">
+							<img src="media/badges/modrinth.svg" width="150" height="40" alt="Modrinth">
+						</a>
+					</div>
+					<p>Client-side mod for Fabric, Forge, and NeoForge.</p>
+				</div>
+			</section>
+
+			<section class="showcase" id="showcase" aria-label="Particle showcase" tabindex="-1">
+				<h2 class="showcase-label">In-game clips</h2>
+				<div class="hotbar" role="group" aria-label="Choose a gameplay example">
+					<a class="slot"
+						href="media/break_block.mp4"
+						data-title="Block-breaking particles"
+						data-desc="The diamond fragments keep the block’s texture. They tumble and settle on the grass."
+						data-poster="media/pages/break_block.webp"
+						data-tint="#80eee0"
+						aria-current="true"
+						aria-controls="specimen">
+						<span class="slot-tile">
+							<img src="media/pages/gallery/mine.svg" alt="" width="32" height="32">
+							<kbd>1</kbd>
+						</span>
+						<span class="slot-label">Block debris</span>
+					</a>
+					<a class="slot"
+						href="media/campfire.mp4"
+						data-title="Campfire smoke"
+						data-desc="The smoke has visible sides as it turns above the campfire."
+						data-poster="media/pages/campfire.webp"
+						data-tint="#cad9fd"
+						aria-controls="specimen">
+						<span class="slot-tile">
+							<img src="media/pages/gallery/smoke.svg" alt="" width="32" height="32">
+							<kbd>2</kbd>
+						</span>
+						<span class="slot-label">Smoke</span>
+					</a>
+					<a class="slot"
+						href="media/pages/gallery/fire.mp4"
+						data-title="Fire particles"
+						data-desc="Each flame keeps its sprite shape, with thickness added."
+						data-poster="media/pages/gallery/fire.webp"
+						data-tint="#ffd084"
+						aria-controls="specimen">
+						<span class="slot-tile">
+							<img src="media/pages/gallery/fire.svg" alt="" width="32" height="32">
+							<kbd>3</kbd>
+						</span>
+						<span class="slot-label">Flame</span>
+					</a>
+					<a class="slot"
+						href="media/pages/gallery/notes.mp4"
+						data-title="Note block particles"
+						data-desc="The notes keep their original colors and rotate as they rise."
+						data-poster="media/pages/gallery/notes.webp"
+						data-tint="#e8a3fd"
+						aria-controls="specimen">
+						<span class="slot-tile">
+							<img src="media/pages/gallery/notes.svg" alt="" width="32" height="32">
+							<kbd>4</kbd>
+						</span>
+						<span class="slot-label">Notes</span>
+					</a>
+					<a class="slot"
+						href="media/pages/gallery/bubbles.mp4"
+						data-title="Bubble particles"
+						data-desc="The bubbles still look hollow. The edges are where you see the depth."
+						data-poster="media/pages/gallery/bubbles.webp"
+						data-tint="#a9eaff"
+						aria-controls="specimen">
+						<span class="slot-tile">
+							<img src="media/pages/gallery/bubbles.svg" alt="" width="32" height="32">
+							<kbd>5</kbd>
+						</span>
+						<span class="slot-label">Bubbles</span>
+					</a>
+					<a class="slot"
+						href="media/pages/gallery/wind.mp4"
+						data-title="Wind charge particles"
+						data-desc="The wind charge’s pale particles are rendered as small 3D shapes."
+						data-poster="media/pages/gallery/wind.webp"
+						data-tint="#b1d0ff"
+						aria-controls="specimen">
+						<span class="slot-tile">
+							<img src="media/pages/gallery/wind.svg" alt="" width="32" height="32">
+							<kbd>6</kbd>
+						</span>
+						<span class="slot-label">Wind charge</span>
+					</a>
+					<a class="slot"
+						href="media/pages/gallery/visuality.mp4"
+						data-title="With Visuality"
+						data-desc="Recorded with Visuality installed. Effects that use their own renderer can still stay flat."
+						data-poster="media/pages/gallery/visuality.webp"
+						data-source="Visuality installed"
+						data-tint="#b9e278"
+						aria-controls="specimen">
+						<span class="slot-tile">
+							<img src="media/pages/gallery/pair.svg" alt="" width="32" height="32">
+							<kbd>7</kbd>
+						</span>
+						<span class="slot-label">Visuality</span>
+					</a>
+					<a class="slot"
+						href="media/comparison.mp4"
+						data-title="Vanilla vs. Voxel Particles"
+						data-desc="Same scene, mod off and on. Look at the smoke above the campfires."
+						data-poster="media/pages/comparison.webp"
+						data-tint="#dad3fd"
+						aria-controls="specimen">
+						<span class="slot-tile">
+							<img src="media/pages/gallery/toggle.svg" alt="" width="32" height="32">
+							<kbd>8</kbd>
+						</span>
+						<span class="slot-label">Off / on</span>
+					</a>
+				</div>
+				<figure id="specimen">
+					<div class="screen">
+						<video
+							id="clip"
+							src="media/break_block.mp4"
+							controls
+							muted
+							playsinline
+							loop
+							preload="metadata"
+							width="1280"
+							height="720"
+							poster="media/pages/break_block.webp"
+							aria-label="Block-breaking particles gameplay">
+						</video>
+					</div>
+					<figcaption class="specimen" aria-live="polite">
+						<div>
+							<h3 id="clip-title">Block-breaking particles</h3>
+							<p id="clip-desc">The diamond fragments keep the block’s texture. They tumble and settle on the grass.</p>
+						</div>
+						<span class="source" id="clip-source" hidden></span>
+					</figcaption>
+				</figure>
+				<div class="pixels" id="pixels" aria-hidden="true"></div>
+			</section>
+
+			<section class="note" aria-labelledby="alternative-title">
+				<h2 id="alternative-title">An alternative to Fancy Block Particles</h2>
+				<div>
+					<p>Both mods offer 3D digging particles. Voxel Particles is not an FBP port: it builds each 3D shape from the pixels in the original particle texture.</p>
+					<p><a href="https://www.curseforge.com/minecraft/mc-mods/voxelparticles/gallery">See the full CurseForge gallery</a></p>
+				</div>
+			</section>
+
+			<section class="faq" id="faq" aria-labelledby="faq-title">
+				<h2 id="faq-title">FAQ</h2>
+				<div class="faq-list">
+					<details open>
+						<summary>Can I use Voxel Particles in a modpack?</summary>
+						<p>Yes. Add it as a client-side mod from <a href="https://www.curseforge.com/minecraft/mc-mods/voxelparticles/files/all">CurseForge</a> or <a href="https://modrinth.com/mod/voxelparticles/versions">Modrinth</a>. If you redistribute the JAR yourself, keep the copyright and <a href="https://github.com/addavriance/VoxelParticles/blob/master/LICENSE">MIT license</a> notice with it.</p>
+					</details>
+					<details>
+						<summary>Does it work on multiplayer servers?</summary>
+						<p>Yes. Voxel Particles only changes how particles are drawn on your client. The server and other players do not need it.</p>
+					</details>
+					<details>
+						<summary>Which Minecraft versions and loaders are supported?</summary>
+						<p>There are Fabric and NeoForge builds for Minecraft 26.2 and 26.3. Forge builds are available for select older versions, including 1.20.1. Use the filters on the <a href="https://modrinth.com/mod/voxelparticles/versions">downloads page</a> to match your version and loader.</p>
+					</details>
+					<details>
+						<summary>Does it work with other mods and resource packs?</summary>
+						<p>Resource-pack textures and modded particles that use Minecraft’s usual sprite renderer can become 3D. Effects with a custom renderer may stay unchanged. You can also keep specific sprites flat in the mod’s Excluded Sprites List.</p>
+					</details>
+				</div>
+			</section>
+		</main>
+		<footer>
+			<a href="https://github.com/addavriance/VoxelParticles">Voxel Particles on GitHub</a>
+			<span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
+		</footer>
+	</div>
+</body>
+</html>
